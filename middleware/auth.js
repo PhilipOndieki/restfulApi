@@ -8,7 +8,7 @@ function auth(req, res, next) {
     return next(new UnauthorizedError('API key is not configured'));
   }
   if (!providedKey || providedKey !== validKey) {
-    return next(new UnauthorizedError('Invalid or missing API key'));
+    return next(new UnauthorizedError('Invalid or missing API header key'));
   }
   next();
 }
